@@ -117,7 +117,7 @@ public abstract class KeycloakApplication extends Application {
         if (sessionFactory != null)
             sessionFactory.close();
     }
-    
+
     private static class BootstrapState {
         ExportImportManager exportImportManager;
         boolean newInstall;
@@ -162,14 +162,14 @@ public abstract class KeycloakApplication extends Application {
                     // these are also running in the initial bootstrap transaction - if there is a problem, the server won't be initialized at all
                     runImports(exportImportManager);
                     createTemporaryAdmin(session);
-                } 
+                }
             }
         });
 
         if (!bootstrapState.newInstall) {
             runImports(bootstrapState.exportImportManager);
         }
-        
+
         importAddUser();
 
         return bootstrapState.exportImportManager;

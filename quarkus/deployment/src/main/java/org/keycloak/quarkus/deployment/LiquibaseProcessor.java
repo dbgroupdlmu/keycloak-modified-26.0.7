@@ -41,6 +41,7 @@ class LiquibaseProcessor {
         IndexView index = indexBuildItem.getIndex();
         JdbcDataSourceBuildItem dataSourceBuildItem = getDefaultDataSource(jdbcDataSources);
         String dbKind = dataSourceBuildItem.getDbKind();
+      //  String dbKind = "KingbaseES";
 
         for (Class<?> c : Arrays.asList(liquibase.diff.compare.DatabaseObjectComparator.class,
                 liquibase.parser.NamespaceDetails.class,
