@@ -136,7 +136,10 @@
 
     <changeSet author="keycloak" id="unique-consentuser">
         <preConditions onSqlOutput="TEST" onFail="MARK_RAN">
-            <dbms type="postgresql"/>
+            <or>
+                <dbms type="postgresql"/>
+                <dbms type="kingbasees"/>
+            </or>
         </preConditions>
         <customChange class="org.keycloak.connections.jpa.updater.liquibase.custom.JpaUpdate25_0_0_ConsentConstraints"/>
         <dropUniqueConstraint tableName="USER_CONSENT" constraintName="UK_JKUWUVD56ONTGSUHOGM8UEWRT"/>

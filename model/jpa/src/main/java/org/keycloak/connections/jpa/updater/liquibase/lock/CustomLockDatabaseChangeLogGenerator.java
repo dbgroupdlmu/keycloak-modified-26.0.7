@@ -81,7 +81,7 @@ public class CustomLockDatabaseChangeLogGenerator extends LockDatabaseChangeLogG
         }
 
         logger.debugf("SQL command for pessimistic lock: %s", sql);
-        
+
         return new UnparsedSql(sql);
     }
 

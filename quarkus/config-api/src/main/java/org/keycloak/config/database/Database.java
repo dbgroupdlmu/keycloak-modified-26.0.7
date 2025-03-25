@@ -177,9 +177,17 @@ public final class Database {
                 "org.postgresql.xa.PGXADataSource",
                 "org.postgresql.Driver",
                 "org.hibernate.dialect.PostgreSQLDialect",
-                "jdbc:postgresql://${kc.db-url-host:localhost}:${kc.db-url-port:5432}/${kc.db-url-database:keycloak}${kc.db-url-properties:}",
+                "jdbc:postgresql://${kc.db-url-host:localhost}:${kc.db-url-port:54321}/${kc.db-url-database:keycloak}${kc.db-url-properties:}",
                 asList("liquibase.database.core.PostgresDatabase", "org.keycloak.connections.jpa.updater.liquibase.PostgresPlusDatabase"),
                 "postgres"
+        ),
+        KINGBASEES("kingbasees",
+                "com.kingbase8.xa.PGXADataSource",
+                "com.kingbase8.Driver",
+                "org.hibernate.dialect.Kingbase8MysqlDialect",
+                "jdbc:kingbase8://${kc.db-url-host:localhost}:${kc.db-url-port:54321}/${kc.db-url-database:keycloak}${kc.db-url-properties:}",
+                asList("liquibase.database.core.KingBase8Database ", "org.keycloak.connections.jpa.updater.liquibase.KingbaseES"),
+                "kingbasees"
         ),
         MSSQL("mssql",
                 "com.microsoft.sqlserver.jdbc.SQLServerXADataSource",
